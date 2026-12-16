@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#203b32">
+  <title>Plan your event | LJ Catering</title>
+  <link rel="icon" href="logo-badge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"><img src="logo-badge.svg" alt="LJ Catering badge"></span><span>LJ CATERING<small>CATERING & EVENTS</small></span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <nav><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a class="active" href="booking.html">Plan your event</a><a href="dashboard.html">Team & customer portal</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">YOUR DAY, BEAUTIFULLY PLANNED</p>
+      <h1>Tell us what you’re dreaming of.</h1>
+      <p>Food, décor and thoughtful planning, all in one place. Your enquiry goes straight into the pending booking list for our team.</p>
+    </section>
+    <section class="booking-layout">
+      <aside class="booking-note">
+        <p class="eyebrow">A LOVELY PLACE TO BEGIN</p>
+        <h2>We cook, decorate and help you plan.</h2>
+        <p>Tell us the important details and we’ll shape a plan around your people, your style and your budget.</p>
+        <ul><li>Weddings & traditional celebrations</li><li>Birthdays, graduations & showers</li><li>Corporate events & meetings</li><li>Food, décor, rentals & event support</li></ul>
+        <div class="planner-note"><strong>What happens next?</strong><span>Your request appears as <b>Pending</b>. Our manager reviews the details, follows up with a plan and keeps the conversation in your customer portal.</span></div>
+      </aside>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-heading"><span class="form-step">01</span><div><h2>Your event</h2><p>Start with the essentials.</p></div></div>
+        <div class="form-row">
+          <label>Full name<input name="name" autocomplete="name" required placeholder="How should we address you?"></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        </div>
+        <div class="form-row">
+          <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required placeholder="+266 ..."></label>
+          <label>Event type<select name="event" required><option value="">Choose one</option><option>Wedding</option><option>Traditional celebration</option><option>Birthday</option><option>Graduation</option><option>Baby shower</option><option>Corporate event</option><option>Family gathering</option><option>Other</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>Event date<input name="date" type="date" required></label>
+          <label>Estimated guests<input name="guests" type="number" min="1" max="10000" required placeholder="e.g. 120"></label>
+        </div>
+        <label>Venue or area<input name="venue" placeholder="Venue name, village or town"></label>
+        <div class="form-heading"><span class="form-step">02</span><div><h2>Your vision</h2><p>We’ll help turn the ideas into a workable plan.</p></div></div>
+        <div class="form-row">
+          <label>Services you’re interested in<select name="service"><option>Food, décor & event planning</option><option>Catering and food service</option><option>Décor and styling</option><option>Equipment hire and setup</option><option>Full event support</option><option>Help me decide</option></select></label>
+          <label>Budget range (M)<select name="budget"><option value="">Not decided yet</option><option>Under M5,000</option><option>M5,000 – M15,000</option><option>M15,000 – M30,000</option><option>M30,000 – M60,000</option><option>M60,000+</option></select></label>
+        </div>
+        <label>Theme, colours or style<input name="theme" placeholder="e.g. sage green, gold and garden-inspired"></label>
+        <label>Food and menu ideas<textarea name="menu" rows="3" placeholder="Favourite dishes, buffet or plated service, drinks, dessert..."></textarea></label>
+        <label>Dietary needs or allergies<textarea name="dietary" rows="2" placeholder="Please tell us about allergies or dietary requirements"></textarea></label>
+        <label>Anything else we should know?<textarea name="message" rows="3" placeholder="Access, timing, children, special moments or other requests..."></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that LJ Catering may use these details to respond to my event enquiry.</span></label>
+        <button class="btn" type="submit">Send my event enquiry <span aria-hidden="true">→</span></button>
+        <p class="form-hint">Demo notice: requests are saved in this browser only. This sample site does not send emails or sync data between devices.</p>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="customer-portal-callout"><div><p class="eyebrow">ALREADY SENT A REQUEST?</p><h2>Keep the conversation going.</h2><p>Look up your request, see the manager’s update, chat about your event and share a rating after we’ve celebrated together.</p></div><a class="btn btn-light" href="dashboard.html#customer">Open customer portal</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="index.html"><img class="footer-badge" src="logo-badge.svg" alt=""><span>LJ CATERING<small>CATERING & EVENTS</small></span></a><p>Good food. Beautiful occasions. Memorable moments.</p><div class="footer-links"><a href="services.html">Services</a><a href="booking.html">Bookings</a><a href="dashboard.html">Portal</a><a href="contact.html">Contact</a></div><small>© 2026 LJ Catering · Sample website</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>

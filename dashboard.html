@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#203b32">
+  <title>Event workspace | LJ Catering</title>
+  <link rel="icon" href="logo-badge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="workspace-body">
+  <header class="site-header workspace-header">
+    <a class="brand" href="index.html"><span class="brand-mark"><img src="logo-badge.svg" alt="LJ Catering badge"></span><span>LJ CATERING<small>EVENT WORKSPACE</small></span></a>
+    <div class="workspace-tools"><a class="text-link" href="index.html">← Back to website</a><label class="language-picker"><span class="sr-only">Language</span><select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="st">Sesotho</option></select></label></div>
+  </header>
+  <main class="workspace-main">
+    <section class="workspace-welcome">
+      <div><p class="eyebrow" data-i18n="workspaceEyebrow">LJ CATERING · EVENT WORKSPACE</p><h1 data-i18n="workspaceTitle">Good events start with thoughtful details.</h1><p data-i18n="workspaceIntro">Choose a sample role to explore the customer, manager and admin tools. No password is needed.</p></div>
+      <a class="btn" href="booking.html" data-i18n="newEnquiry">+ New enquiry</a>
+    </section>
+    <section class="demo-banner"><span class="demo-icon">i</span><p><strong data-i18n="demoTitle">Sample workspace</strong> <span data-i18n="demoNotice">Bookings are stored in this browser only. Roles are for demonstration, not secure logins; use a backend before handling real customer data.</span></p></section>
+    <div class="role-switcher" role="tablist" aria-label="Choose a workspace role">
+      <button class="role-tab active" role="tab" aria-selected="true" data-role="customer"><span>♡</span><span><b data-i18n="customerRole">Customer</b><small data-i18n="customerRoleHint">My event & messages</small></span></button>
+      <button class="role-tab" role="tab" aria-selected="false" data-role="manager"><span>✦</span><span><b data-i18n="managerRole">Manager</b><small data-i18n="managerRoleHint">Bookings & planning</small></span></button>
+      <button class="role-tab" role="tab" aria-selected="false" data-role="admin"><span>⌘</span><span><b data-i18n="adminRole">Admin</b><small data-i18n="adminRoleHint">Operations & insights</small></span></button>
+    </div>
+    <section class="role-panel" id="customerPanel" data-panel="customer">
+      <div class="panel-heading"><div><p class="eyebrow" data-i18n="customerSpace">YOUR PRIVATE SPACE</p><h2 data-i18n="customerHeading">Your event, all in one place.</h2><p data-i18n="customerDescription">Enter the email address used on your enquiry to view its updates and chat.</p></div></div>
+      <form class="lookup-form" id="customerLookup"><label for="customerEmail" data-i18n="emailAddress">Email address</label><input id="customerEmail" name="email" type="email" required placeholder="you@example.com"><button class="btn" type="submit" data-i18n="findMyEvents">Find my events</button></form>
+      <div id="customerResults" class="customer-results"><div class="empty-state"><span>♡</span><h3 data-i18n="noLookupTitle">Your next celebration starts here.</h3><p data-i18n="noLookupText">Submit a booking enquiry, then look it up here with your email address.</p><a class="text-link" href="booking.html" data-i18n="startPlanning">Start planning →</a></div></div>
+    </section>
+    <section class="role-panel" id="managerPanel" data-panel="manager" hidden>
+      <div class="panel-heading"><div><p class="eyebrow" data-i18n="managerDesk">MANAGER DESK</p><h2 data-i18n="managerHeading">Every detail, ready for action.</h2><p data-i18n="managerDescription">Review full customer requests, coordinate the team and keep every event moving.</p></div></div>
+      <div id="managerMetrics" class="metric-grid"></div>
+      <div class="manager-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="bookingSearch" type="search" placeholder="Search name, event, venue or email" data-i18n-placeholder="searchBookings"></label><label class="filter-label"><span data-i18n="filterStatus">Status</span><select id="statusFilter"><option value="all" data-i18n="allStatuses">All statuses</option><option value="pending" data-i18n="pending">Pending</option><option value="accepted" data-i18n="accepted">Accepted</option><option value="declined" data-i18n="declined">Declined</option><option value="completed" data-i18n="completed">Completed</option></select></label></div>
+      <div class="manager-layout"><div id="managerList" class="booking-list"></div><article id="bookingDetail" class="booking-detail"><div class="empty-state"><span>✦</span><h3 data-i18n="selectBooking">Select a booking to view the full event brief.</h3><p data-i18n="managerEmpty">Guest count, menu ideas, dietary needs, budget and equipment estimates will appear here.</p></div></article></div>
+    </section>
+    <section class="role-panel" id="adminPanel" data-panel="admin" hidden>
+      <div class="panel-heading"><div><p class="eyebrow" data-i18n="adminOverview">ADMIN OVERVIEW</p><h2 data-i18n="adminHeading">A clear view of the whole operation.</h2><p data-i18n="adminDescription">Track event volume, equipment demand, inventory and private customer feedback.</p></div><button id="exportCsv" class="btn btn-outline" type="button" data-i18n="exportCsv">↓ Export operations CSV</button></div>
+      <div id="adminMetrics" class="metric-grid"></div>
+      <div class="admin-grid">
+        <section class="admin-card inventory-card"><div class="card-heading"><div><p class="eyebrow" data-i18n="stockControl">STOCK CONTROL</p><h3 data-i18n="inventoryHeading">Equipment inventory</h3></div><span class="card-icon">▦</span></div><p class="muted" data-i18n="inventoryHelp">Set available stock. Planned allocations are estimated from accepted bookings.</p><div id="inventoryTable"></div></section>
+        <section class="admin-card"><div class="card-heading"><div><p class="eyebrow" data-i18n="privateFeedback">PRIVATE FEEDBACK</p><h3 data-i18n="ratingsHeading">Customer ratings · Admin only</h3></div><span class="card-icon">☆</span></div><div id="adminRatings"></div></section>
+      </div>
+      <section class="admin-card operations-card"><div class="card-heading"><div><p class="eyebrow" data-i18n="eventPipeline">EVENT PIPELINE</p><h3 data-i18n="operationsHeading">Bookings and equipment outlook</h3></div></div><div id="operationsTable"></div></section>
+    </section>
+    <p id="workspaceMessage" class="workspace-message" role="status" aria-live="polite"></p>
+    <section class="workspace-footnote"><p><strong data-i18n="privacyNoteTitle">Privacy note:</strong> <span data-i18n="privacyNote">ratings are shown only in the Admin view in this sample. For genuine privacy and multi-device access, connect secure storage and role-based authentication.</span></p></section>
+  </main>
+  <footer class="workspace-footer"><a class="brand footer-brand" href="index.html"><img class="footer-badge" src="logo-badge.svg" alt=""><span>LJ CATERING<small>CATERING & EVENTS</small></span></a><p>Good food. Beautiful occasions. Memorable moments.</p><small>Demo workspace · No real email is sent</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
